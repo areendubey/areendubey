@@ -1,0 +1,21 @@
+default: true
+files:
+  ignore:
+    - '**/node_modules/**'
+rules:
+  MD013: false
+  MD033: false
+  MD024: false
+  MD041: false
+  MD026: false
+  MD028: false
+  MD029: false
+  MD030: false
+  MD032: false
+  MD034: false
+  MD036: false
+  MD037: false
+  MD038: false
+  MD039: false
+  MD046: false
+  MD047: false

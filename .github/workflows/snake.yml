@@ -18,16 +18,9 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Generate contribution snake SVG
-        uses: Platane/snk/output/github-contribution-grid-snake.svg@main
+      - name: Generate contribution snake
+        uses: Platane/snk@v3
+        id: snake
         with:
           github_user_name: areendubey
           colors: '#08090D,#39FF88,#A855F7,#00E5FF'
-          output: output/github-contribution-grid-snake.svg
-
-      - name: Generate contribution snake GIF
-        uses: Platane/snk/output/github-contribution-grid-snake.gif@main
-        with:
-          github_user_name: areendubey
-          colors: '#08090D,#39FF88,#A855F7,#00E5FF'
-          output: output/github-contribution-grid-snake.gif
