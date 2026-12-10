@@ -1,0 +1,33 @@
+name: Generate Contribution Snake
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Generate contribution snake
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Generate contribution snake SVG
+        uses: Platane/snk/output/github-contribution-grid-snake.svg@main
+        with:
+          github_user_name: areendubey
+          colors: '#08090D,#39FF88,#A855F7,#00E5FF'
+          output: output/github-contribution-grid-snake.svg
+
+      - name: Generate contribution snake GIF
+        uses: Platane/snk/output/github-contribution-grid-snake.gif@main
+        with:
+          github_user_name: areendubey
+          colors: '#08090D,#39FF88,#A855F7,#00E5FF'
+          output: output/github-contribution-grid-snake.gif

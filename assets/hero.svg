@@ -1,0 +1,88 @@
+<svg width="1000" height="300" viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad-green" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#39FF88" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#39FF88" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#39FF88" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="grad-purple" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#A855F7" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="scanline">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.4 0" in="noise" result="coloredNoise"/>
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="300" fill="#08090D"/>
+
+  <!-- Top border glow -->
+  <rect x="0" y="0" width="1000" height="3" fill="#39FF88" filter="url(#glow)">
+    <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="0" y="297" width="1000" height="3" fill="#A855F7" filter="url(#glow)">
+    <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Corner brackets -->
+  <g stroke="#39FF88" stroke-width="2" fill="none" filter="url(#glow)">
+    <path d="M 40 60 L 40 20 L 110 20" />
+    <path d="M 960 60 L 960 20 L 890 20" />
+    <path d="M 40 240 L 40 280 L 110 280" />
+    <path d="M 960 240 L 960 280 L 890 280" />
+  </g>
+  <g stroke="#A855F7" stroke-width="2" fill="none" filter="url(#glow)" opacity="0.7">
+    <path d="M 960 60 L 960 20 L 890 20" stroke="#A855F7" />
+    <path d="M 40 240 L 40 280 L 110 280" stroke="#A855F7" />
+  </g>
+
+  <!-- Decorative grid -->
+  <g stroke="#39FF88" stroke-width="0.5" opacity="0.08">
+    <line x1="150" y1="60" x2="150" y2="240" />
+    <line x1="300" y1="60" x2="300" y2="240" />
+    <line x1="450" y1="60" x2="450" y2="240" />
+    <line x1="600" y1="60" x2="600" y2="240" />
+    <line x1="750" y1="60" x2="750" y2="240" />
+    <line x1="900" y1="60" x2="900" y2="240" />
+    <line x1="100" y1="100" x2="960" y2="100" />
+    <line x1="100" y1="180" x2="960" y2="180" />
+  </g>
+
+  <!-- Name -->
+  <text x="500" y="135" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="56" font-weight="bold" fill="#FFFFFF" filter="url(#glow)" letter-spacing="4">AREEN DUBEY</text>
+
+  <!-- Role -->
+  <text x="500" y="170" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="18" fill="#39FF88" filter="url(#glow)" letter-spacing="2">AI/ML ENGINEER &#8226; AGENTIC AI RESEARCHER</text>
+  <text x="500" y="192" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="14" fill="#A855F7" filter="url(#glow)" letter-spacing="1">SMALL LANGUAGE MODELS &#8226; MULTI-AGENT SYSTEMS &#8226; DEEP LEARNING</text>
+
+  <!-- Status indicators -->
+  <g transform="translate(500, 220)">
+    <circle cx="-40" cy="0" r="6" fill="#39FF88" filter="url(#glow)">
+      <animate attributeName="opacity" values="1;0.4;1" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="0" r="6" fill="#A855F7" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="40" cy="0" r="6" fill="#00E5FF" filter="url(#glow)">
+      <animate attributeName="opacity" values="0.4;0.9;0.4" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+    <text x="-100" y="22" font-family="monospace" font-size="12" fill="#888">ONLINE</text>
+    <text x="12" y="22" font-family="monospace" font-size="12" fill="#888">AGENTIC</text>
+    <text x="56" y="22" font-family="monospace" font-size="12" fill="#888">RESEARCH</text>
+  </g>
+
+  <!-- Scanning line -->
+  <rect x="100" y="100" width="860" height="2" fill="#39FF88" opacity="0.5" filter="url(#glow)">
+    <animate attributeName="y" values="100;240;100" dur="4s" repeatCount="indefinite"/>
+  </rect>
+</svg>
