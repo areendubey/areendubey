@@ -1,88 +1,107 @@
-<svg width="1000" height="300" viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg">
+<svg width="1000" height="360" viewBox="0 0 1000 360" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="grad-green" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#39FF88" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#39FF88" stop-opacity="0.6"/>
-      <stop offset="100%" stop-color="#39FF88" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="grad-purple" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#A855F7" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#A855F7" stop-opacity="0.5"/>
+    <radialGradient id="glowPurple" cx="16%" cy="10%" r="78%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#A855F7" stop-opacity="0.12"/>
       <stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="84%" cy="90%" r="78%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.5"/>
+      <stop offset="55%" stop-color="#00E5FF" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="86%" cy="8%" r="55%">
+      <stop offset="0%" stop-color="#39FF88" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#39FF88" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="neonLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="50%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#39FF88"/>
     </linearGradient>
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+    <linearGradient id="sweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.2" fill="#F5F5F5" opacity="0.06"/>
+    </pattern>
+    <filter id="softGlow" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
       <feMerge>
-        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <filter id="scanline">
-      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" result="noise"/>
-      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.4 0" in="noise" result="coloredNoise"/>
-      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic"/>
-    </filter>
   </defs>
 
-  <rect width="1000" height="300" fill="#08090D"/>
-
-  <!-- Top border glow -->
-  <rect x="0" y="0" width="1000" height="3" fill="#39FF88" filter="url(#glow)">
-    <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/>
+  <rect width="1000" height="360" fill="#08090D"/>
+  <rect width="1000" height="360" fill="url(#glowPurple)">
+    <animate attributeName="opacity" values="0.75;1;0.75" dur="7s" repeatCount="indefinite"/>
   </rect>
-  <rect x="0" y="297" width="1000" height="3" fill="#A855F7" filter="url(#glow)">
-    <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite"/>
+  <rect width="1000" height="360" fill="url(#glowCyan)">
+    <animate attributeName="opacity" values="1;0.65;1" dur="8s" repeatCount="indefinite"/>
   </rect>
+  <rect width="1000" height="360" fill="url(#glowGreen)">
+    <animate attributeName="opacity" values="0.6;1;0.6" dur="9s" repeatCount="indefinite"/>
+  </rect>
+  <rect width="1000" height="360" fill="url(#dots)"/>
 
-  <!-- Corner brackets -->
-  <g stroke="#39FF88" stroke-width="2" fill="none" filter="url(#glow)">
-    <path d="M 40 60 L 40 20 L 110 20" />
-    <path d="M 960 60 L 960 20 L 890 20" />
-    <path d="M 40 240 L 40 280 L 110 280" />
-    <path d="M 960 240 L 960 280 L 890 280" />
-  </g>
-  <g stroke="#A855F7" stroke-width="2" fill="none" filter="url(#glow)" opacity="0.7">
-    <path d="M 960 60 L 960 20 L 890 20" stroke="#A855F7" />
-    <path d="M 40 240 L 40 280 L 110 280" stroke="#A855F7" />
+  <!-- Halo geometry behind the name -->
+  <g fill="none">
+    <circle cx="500" cy="168" r="148" stroke="#A855F7" stroke-opacity="0.18" stroke-width="1">
+      <animate attributeName="opacity" values="0.18;0.3;0.18" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="500" cy="168" r="182" stroke="#00E5FF" stroke-opacity="0.1" stroke-width="1" stroke-dasharray="2 7"/>
+    <circle cx="500" cy="168" r="116" stroke="#39FF88" stroke-opacity="0.12" stroke-width="1"/>
   </g>
 
-  <!-- Decorative grid -->
-  <g stroke="#39FF88" stroke-width="0.5" opacity="0.08">
-    <line x1="150" y1="60" x2="150" y2="240" />
-    <line x1="300" y1="60" x2="300" y2="240" />
-    <line x1="450" y1="60" x2="450" y2="240" />
-    <line x1="600" y1="60" x2="600" y2="240" />
-    <line x1="750" y1="60" x2="750" y2="240" />
-    <line x1="900" y1="60" x2="900" y2="240" />
-    <line x1="100" y1="100" x2="960" y2="100" />
-    <line x1="100" y1="180" x2="960" y2="180" />
+  <!-- Corner stamps -->
+  <text x="36" y="38" font-family="'Courier New', Courier, monospace" font-size="11" letter-spacing="2" fill="#5B636E">// AREENDUBEY</text>
+  <g>
+    <circle cx="878" cy="33" r="4" fill="#39FF88" filter="url(#softGlow)">
+      <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="964" y="38" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="11" letter-spacing="2" fill="#5B636E">SYS.ONLINE</text>
+  </g>
+
+  <!-- Plus marks -->
+  <g stroke="#00E5FF" stroke-opacity="0.55" stroke-width="2">
+    <path d="M64 300v16M56 308h16"/>
+    <path d="M928 84v16M920 92h16"/>
+  </g>
+  <g stroke="#A855F7" stroke-opacity="0.55" stroke-width="2">
+    <path d="M880 300v16M872 308h16"/>
+    <path d="M120 84v16M112 92h16"/>
   </g>
 
   <!-- Name -->
-  <text x="500" y="135" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="56" font-weight="bold" fill="#FFFFFF" filter="url(#glow)" letter-spacing="4">AREEN DUBEY</text>
+  <text x="500" y="168" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="68" font-weight="bold" letter-spacing="7" fill="#F5F5F5" filter="url(#softGlow)">AREEN DUBEY</text>
 
-  <!-- Role -->
-  <text x="500" y="170" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="18" fill="#39FF88" filter="url(#glow)" letter-spacing="2">AI/ML ENGINEER &#8226; AGENTIC AI RESEARCHER</text>
-  <text x="500" y="192" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="14" fill="#A855F7" filter="url(#glow)" letter-spacing="1">SMALL LANGUAGE MODELS &#8226; MULTI-AGENT SYSTEMS &#8226; DEEP LEARNING</text>
+  <!-- Gradient rule with a travelling light -->
+  <rect x="300" y="190" width="400" height="3" fill="url(#neonLine)"/>
+  <rect x="240" y="189" width="90" height="5" fill="url(#sweep)" opacity="0.7">
+    <animate attributeName="x" values="220;690;220" dur="4.5s" repeatCount="indefinite"/>
+  </rect>
 
-  <!-- Status indicators -->
-  <g transform="translate(500, 220)">
-    <circle cx="-40" cy="0" r="6" fill="#39FF88" filter="url(#glow)">
-      <animate attributeName="opacity" values="1;0.4;1" dur="1.5s" repeatCount="indefinite"/>
+  <text x="500" y="228" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="17" letter-spacing="6" fill="#00E5FF">COMPUTER SCIENCE STUDENT</text>
+  <text x="500" y="258" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="12" letter-spacing="4" fill="#39FF88" opacity="0.85">LEARNING &#183; BUILDING &#183; EXPERIMENTING</text>
+
+  <!-- Status dots -->
+  <g filter="url(#softGlow)">
+    <circle cx="470" cy="292" r="5" fill="#A855F7">
+      <animate attributeName="opacity" values="1;0.4;1" dur="2.2s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="0" cy="0" r="6" fill="#A855F7" filter="url(#glow)">
-      <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/>
+    <circle cx="500" cy="292" r="5" fill="#00E5FF">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2.8s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="40" cy="0" r="6" fill="#00E5FF" filter="url(#glow)">
-      <animate attributeName="opacity" values="0.4;0.9;0.4" dur="2.5s" repeatCount="indefinite"/>
+    <circle cx="530" cy="292" r="5" fill="#39FF88">
+      <animate attributeName="opacity" values="0.7;1;0.7" dur="3.4s" repeatCount="indefinite"/>
     </circle>
-    <text x="-100" y="22" font-family="monospace" font-size="12" fill="#888">ONLINE</text>
-    <text x="12" y="22" font-family="monospace" font-size="12" fill="#888">AGENTIC</text>
-    <text x="56" y="22" font-family="monospace" font-size="12" fill="#888">RESEARCH</text>
   </g>
 
-  <!-- Scanning line -->
-  <rect x="100" y="100" width="860" height="2" fill="#39FF88" opacity="0.5" filter="url(#glow)">
-    <animate attributeName="y" values="100;240;100" dur="4s" repeatCount="indefinite"/>
+  <rect x="0" y="358" width="1000" height="2" fill="url(#neonLine)" opacity="0.6">
+    <animate attributeName="opacity" values="0.45;0.75;0.45" dur="5s" repeatCount="indefinite"/>
   </rect>
 </svg>
